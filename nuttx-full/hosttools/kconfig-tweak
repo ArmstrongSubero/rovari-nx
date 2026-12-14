@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+#
+# kconfig-tweak: change options in a .config file from the command line
+#
+# Copyright (c) 2026 Armstrong Subero
+# SPDX-License-Identifier: Apache-2.0
+#
+# A small stand in for the kconfig-frontends tool of the same name, for
+# hosts that only have kconfiglib. It covers what the NuttX scripts call:
+#
+#   kconfig-tweak --file FILE [--enable|-e NAME] [--disable|-d NAME]
+#                 [--undefine|-u NAME] [--set-str NAME VALUE]
+#                 [--set-val NAME VALUE]
+
+import re
+import sys
+
+
+def name_of(arg):
+    return arg if arg.startswith("CONFIG_") else "CONFIG_" + arg
+
+
+def apply(lines, name, new):
+    pattern = re.compile(r"^(# )?%s[ =]" % re.escape(name))
+    out = [line for line in lines if not pattern.match(line)]
+    if new is not None:
+        out.append(new + "\n")
+    return out
+
+
+def main():
+    args = sys.argv[1:]
+    path = ".config"
+    actions = []
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--file":
+            path = args[i + 1]
+            i += 2
+        elif a in ("--enable", "-e"):
+            n = name_of(args[i + 1])
+            actions.append((n, n + "=y"))
+            i += 2
+        elif a in ("--disable", "-d"):
+            n = name_of(args[i + 1])
+            actions.append((n, "# %s is not set" % n))
+            i += 2
+        elif a in ("--undefine", "-u"):
+            actions.append((name_of(args[i + 1]), None))
+            i += 2
+        elif a == "--set-str":
+            n = name_of(args[i + 1])
+            actions.append((n, '%s="%s"' % (n, args[i + 2])))
+            i += 3
+        elif a == "--set-val":
+            n = name_of(args[i + 1])
+            actions.append((n, "%s=%s" % (n, args[i + 2])))
+            i += 3
+        else:
+            sys.exit("kconfig-tweak: unknown option " + a)
+
+    with open(path) as f:
+        lines = f.readlines()
+    for name, new in actions:
+        lines = apply(lines, name, new)
+    with open(path, "w") as f:
+        f.writelines(lines)
+
+
+if __name__ == "__main__":
+    main()

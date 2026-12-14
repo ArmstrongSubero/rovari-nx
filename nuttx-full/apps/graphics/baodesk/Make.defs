@@ -1,0 +1,11 @@
+############################################################################
+# apps/graphics/baodesk/Make.defs
+#
+# Copyright (c) 2026 Armstrong Subero
+# SPDX-License-Identifier: Apache-2.0
+#
+############################################################################
+
+ifneq ($(CONFIG_GRAPHICS_BAODESK),)
+CONFIGURED_APPS += $(APPDIR)/graphics/baodesk
+endif

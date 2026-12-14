@@ -1,0 +1,81 @@
+
+comment "Baochip-1x Configuration Options"
+
+menu "Baochip-1x Peripheral Support"
+
+config BAO1X_UART2
+	bool "UART2"
+	default y
+	select ARCH_HAVE_UART2
+	select ARCH_HAVE_SERIAL_TERMIOS
+	select UART2_SERIALDRIVER
+	---help---
+		UDMA UART2 on PB13 (RX) and PB14 (TX), the pins boot1 prints on.
+
+config BAO1X_BIO
+	bool "BIO coprocessor"
+	default n
+	---help---
+		The four BIO cores at 700 MHz. Starting them calls the Dabao SDK's
+		bio_init, which writes the CGU clock select registers at 0x40040014
+		and 0x4004002C once, on first use.
+
+config BAO1X_USBHOST
+	bool "USB host on the BIO"
+	default n
+	select BAO1X_BIO
+	select USBHOST_HAVE_ASYNCH
+	---help---
+		Up to three USB host sockets on BIO core 3, at low and full speed
+		at once. Each socket is a root hub port with one device.
+
+if BAO1X_USBHOST
+
+config BAO1X_USBHOST_PRIO
+	int "Socket thread priority"
+	default 100
+
+config BAO1X_USBHOST_STACKSIZE
+	int "Socket thread stack size"
+	default 2048
+
+endif
+
+config BAO1X_VGA
+	bool "VGA on the BIO"
+	default n
+	select BAO1X_BIO
+	---help---
+		640x480 at 60 Hz with 64 colours from BIO cores 0 to 2: sync on PB4
+		and PB5, colour on PC7 to PC12. Gives a framebuffer and a text
+		console (/dev/console shows on the screen and on UART2).
+
+if BAO1X_VGA
+
+config BAO1X_VGA_CONSOLE
+	bool "Console on the screen"
+	default y
+	---help---
+		/dev/console writes to the screen and to UART2, and reads from UART2
+		and from a USB keyboard (/dev/kbda). A USB mouse moves an arrow.
+
+config BAO1X_VGA_HEADLESS
+	bool "Console without the screen (emulator tests)"
+	default n
+	---help---
+		Leaves BIO cores 0 to 2 stopped, so the console and its keyboard and
+		mouse readers run without the VGA. For long emulator runs, where the
+		three VGA cores cost most of the time.
+
+config BAO1X_VGA_SNAP
+	bool "Snap output to the pixel clock"
+	default y if !BAO1X_USBHOST
+	default n
+	---help---
+		Puts every BIO pin change on the pixel core's quantum, as the SDK
+		example bio_vga does. It applies to every BIO pin, so with the USB
+		host on it would put the full speed USB edges on a 40 ns grid.
+
+endif
+
+endmenu

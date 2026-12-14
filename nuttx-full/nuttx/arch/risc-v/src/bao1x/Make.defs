@@ -1,0 +1,30 @@
+############################################################################
+# arch/risc-v/src/bao1x/Make.defs
+#
+# Copyright (c) 2026 Armstrong Subero
+# SPDX-License-Identifier: Apache-2.0
+#
+############################################################################
+
+include common/Make.defs
+
+HEAD_ASRC = bao1x_head.S
+
+CHIP_CSRCS  = bao1x_start.c
+CHIP_CSRCS += bao1x_irq.c
+CHIP_CSRCS += bao1x_timerisr.c
+CHIP_CSRCS += bao1x_serial.c
+CHIP_CSRCS += bao1x_gpio.c
+CHIP_CSRCS += bao1x_rram.c
+
+ifeq ($(CONFIG_BAO1X_BIO),y)
+CHIP_CSRCS += bao1x_bio.c
+endif
+
+ifeq ($(CONFIG_BAO1X_USBHOST),y)
+CHIP_CSRCS += bao1x_usbports.c bao1x_usbhost.c
+endif
+
+ifeq ($(CONFIG_BAO1X_VGA),y)
+CHIP_CSRCS += bao1x_vga.c
+endif

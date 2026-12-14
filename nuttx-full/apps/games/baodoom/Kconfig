@@ -1,0 +1,32 @@
+#
+# apps/games/baodoom/Kconfig
+#
+# Copyright (c) 2026 Armstrong Subero
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+
+config GAMES_BAODOOM
+	bool "Doom (RP2040 Doom) on the Dabao VGA screen"
+	default n
+	depends on BAO1X_VGA && HAVE_CXX
+	---help---
+		Graham Sanderson's RP2040 Doom, which plays the shareware
+		DOOM1.WAD from a compressed copy built into the image, ported to
+		NuttX on the Dabao. The build fetches it from GitHub. GPL 2.0:
+		an image with this in it is under the GPL as a whole.
+
+if GAMES_BAODOOM
+
+config GAMES_BAODOOM_COMMIT
+	string "RP2040 Doom commit to fetch"
+	default "29a453c980918a03e40fc8b69b024e7a3bdb5dc2"
+
+config GAMES_BAODOOM_PRIORITY
+	int "Doom task priority"
+	default 100
+
+config GAMES_BAODOOM_STACKSIZE
+	int "Doom task stack size"
+	default 16384
+
+endif

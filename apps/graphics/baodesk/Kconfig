@@ -1,0 +1,35 @@
+#
+# apps/graphics/baodesk/Kconfig
+#
+# Copyright (c) 2026 Armstrong Subero
+# SPDX-License-Identifier: Apache-2.0
+#
+
+config GRAPHICS_BAODESK
+	bool "Desktop for the Dabao VGA screen"
+	default n
+	depends on BAO1X_VGA && INTERPRETERS_LUA
+	---help---
+		A small desktop on the Dabao's VGA screen: a boot animation, a
+		launcher driven by the USB mouse and keyboard, a terminal window
+		running the NuttX shell, a file browser for the USB drive and Lua
+		apps, built in and from /mnt/apps on the drive. The board starts
+		it at boot.
+
+if GRAPHICS_BAODESK
+
+config GRAPHICS_BAODESK_NAME
+	string "Name on the boot screen and the bar"
+	default "Rovari NX"
+
+config GRAPHICS_BAODESK_PRIORITY
+	int "Desktop task priority"
+	default 100
+
+config GRAPHICS_BAODESK_STACKSIZE
+	int "Desktop task stack size"
+	default 24576
+	---help---
+		Lua apps run on the desktop's own task, so this is their stack too.
+
+endif

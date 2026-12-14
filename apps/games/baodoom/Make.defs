@@ -1,0 +1,11 @@
+############################################################################
+# apps/games/baodoom/Make.defs
+#
+# Copyright (c) 2026 Armstrong Subero
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+############################################################################
+
+ifneq ($(CONFIG_GAMES_BAODOOM),)
+CONFIGURED_APPS += $(APPDIR)/games/baodoom
+endif
