@@ -10,6 +10,8 @@ Demo video:
 
 Plug a VGA monitor, keyboard, mouse and a USB flash drive into a Dabao and it boots a Unix like desktop OS complete with shell and applications, and oh yea it plays Doom on a full size monitor!
 
+A fully open computer that you can verify from silicon come up! It's all open based on Dabao! 
+
 The Baochip-1x dosen't have a display controller or a USB host controller. Rovari NX takes advantage of the BIO and large memory of the Baochip and makes both out of the BIO. It then puts NuttX, a POSIX shell, a desktop, Lua apps, Display and Doom on top. A single Dabao becomes a small computer you can sit in front of and use. We also have IO, memory and compute to spare for control, industial or other applications!
 
 ## Why the BIO
