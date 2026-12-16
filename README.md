@@ -8,11 +8,11 @@ Demo video:
 
 
 
-Plug a VGA monitor, keyboard, mouse and a USB flash drive into a Dabao and it boots a Unix like desktop OS complete with shell and applications, and oh yea it plays Doom on a full size monitor!
+Plug a VGA monitor, keyboard, mouse and a USB flash drive into a Dabao and it boots a Unix like desktop OS complete with shell and applications, and oh yeah it plays Doom on a full size monitor!
 
 A fully open computer that you can verify from silicon come up! It's all open based on Dabao! 
 
-The Baochip-1x dosen't have a display controller or a USB host controller. Rovari NX takes advantage of the BIO and large memory of the Baochip and makes both out of the BIO. It then puts NuttX, a POSIX shell, a desktop, Lua apps, Display and Doom on top. A single Dabao becomes a small computer you can sit in front of and use. We also have IO, memory and compute to spare for control, industial or other applications!
+The Baochip-1x doesn't have a display controller or a USB host controller. Rovari NX takes advantage of the BIO and large memory of the Baochip and makes both out of the BIO. It then puts NuttX, a POSIX shell, a desktop, Lua apps, display driver and Doom on top. A single Dabao becomes a small computer you can sit in front of and use. We also have IO, memory and compute to spare for control, industrial or other applications!
 
 ## Why the BIO
 
@@ -35,13 +35,12 @@ A Dabao board, three USB type A sockets with 10 k pull downs on each data line, 
 
 ## Getting started
 
-Flash nuttx_desktop_doom.uf2 from the firmware folder, plug in the monitor, keyboard and mouse, and power the board. For Doom, put doom1.whx from the RP2040 Doom repository on a FAT32 flash drive, open Doom on the desktop and press Enter to copy it into RRAM. For hardware, make sure you connect your USB sockets, VGA connector and dabao as shown here: 
+Flash nuttx_desktop_doom.uf2 from the firmware folder, plug in the monitor, keyboard and mouse, and power the board. For Doom, put doom1.whx from the RP2040 Doom repository on a FAT32 flash drive, open Doom on the desktop and press Enter to copy it into RRAM. For hardware, make sure you connect your USB sockets, VGA connector and Dabao as shown here: 
 
 
 
 ![Rovari NX schematic](docs/schematic.png)
 
-## 
 
 ## Building
 
@@ -58,7 +57,7 @@ Use dabao:desktop for the image without Doom. The complete tree with the port al
 
 - A NuttX kernel build with the MMU, so each app runs in its own address space.
 - Sound from the BIO over I2S.
-- Maybe signing of Apps 
+- Maybe signing of apps 
 
 ## Limits
 
